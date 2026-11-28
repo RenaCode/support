@@ -1,0 +1,54 @@
+name: Bug / Błąd
+description: Something does not work as expected. / Coś nie działa tak, jak powinno.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Reports are public: no personal data, please. / Zgłoszenia są publiczne: bez danych osobowych."
+  - type: dropdown
+    id: app
+    attributes:
+      label: App / Aplikacja
+      options:
+        - Twinlumo
+        - Hejo
+        - SimpleRacer
+        - Słodka Kraina
+        - SimpleColor
+        - Flawguard
+        - TitheKit
+        - CloudMachine
+        - Other / Inna
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version / Wersja aplikacji
+      placeholder: "0.1.2"
+  - type: input
+    id: device
+    attributes:
+      label: Device and system / Urządzenie i system
+      placeholder: "iPhone 16 Pro, iOS 27.2"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Co się stało?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Jak to powtórzyć
+      placeholder: "1. …\n2. …"
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / Czego się spodziewałeś?
+  - type: textarea
+    id: log
+    attributes:
+      label: Diagnostic log (optional) / Log diagnostyczny (opcjonalnie)
+      description: "Paste the log the app copied for you. / Wklej log skopiowany przez aplikację."
+      render: text

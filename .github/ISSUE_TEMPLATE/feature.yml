@@ -1,0 +1,37 @@
+name: Feature idea / Pomysł na funkcję
+description: Suggest something new or better. / Zaproponuj coś nowego albo lepszego.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: "Reports are public: no personal data, please. / Zgłoszenia są publiczne: bez danych osobowych."
+  - type: dropdown
+    id: app
+    attributes:
+      label: App / Aplikacja
+      options:
+        - Twinlumo
+        - Hejo
+        - SimpleRacer
+        - Słodka Kraina
+        - SimpleColor
+        - Flawguard
+        - TitheKit
+        - CloudMachine
+        - Other / Inna
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version / Wersja aplikacji
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / Twój pomysł
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help? / Do czego się przyda?
