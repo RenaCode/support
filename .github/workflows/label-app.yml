@@ -1,0 +1,25 @@
+name: Label by app
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  issues: write
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Add the app's label from the form
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          app=$(printf '%s\n' "$BODY" | awk '/^### App \/ Aplikacja/{f=1;next} f&&NF{print;exit}')
+          case "$app" in
+            Twinlumo) l=twinlumo;; Hejo) l=hejo;; SimpleRacer) l=simpleracer;;
+            "Słodka Kraina") l=slodka-kraina;; SimpleColor) l=simplecolor;;
+            Flawguard) l=flawguard;; TitheKit) l=tithekit;; CloudMachine) l=cloudmachine;;
+            *) exit 0;;
+          esac
+          gh issue edit "$NUMBER" -R "$REPO" --add-label "$l"
