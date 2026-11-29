@@ -4,7 +4,7 @@ One place to report bugs and suggest features for RenaCode apps
 (Twinlumo, Hejo, SimpleRacer, Słodka Kraina, SimpleColor, Flawguard, TitheKit, CloudMachine).
 The apps are free; their source code is not public. This repository holds only reports.
 
-**New report:** [Bug](../../issues/new?template=bug.yml) · [Feature idea](../../issues/new?template=feature.yml)
+**New report (bug or idea):** [open the form](../../issues/new?template=report.yml)
 
 Before you post:
 - Reports are **public**. Do not include personal data: no names, e-mail or home addresses,

@@ -1,4 +1,4 @@
-name: Label by app
+name: Label by app and kind
 on:
   issues:
     types: [opened, edited]
@@ -8,7 +8,7 @@ jobs:
   label:
     runs-on: ubuntu-latest
     steps:
-      - name: Add the app's label from the form
+      - name: Add the app's and the kind's labels from the form
         env:
           GH_TOKEN: ${{ github.token }}
           BODY: ${{ github.event.issue.body }}
@@ -20,6 +20,11 @@ jobs:
             Twinlumo) l=twinlumo;; Hejo) l=hejo;; SimpleRacer) l=simpleracer;;
             "Słodka Kraina") l=slodka-kraina;; SimpleColor) l=simplecolor;;
             Flawguard) l=flawguard;; TitheKit) l=tithekit;; CloudMachine) l=cloudmachine;;
-            *) exit 0;;
+            *) l="";;
           esac
-          gh issue edit "$NUMBER" -R "$REPO" --add-label "$l"
+          kind=$(printf '%s\n' "$BODY" | awk '/^### Bug or idea\? \/ Błąd czy pomysł\?/{f=1;next} f&&NF{print;exit}')
+          case "$kind" in
+            "Bug / Błąd") l="$l,bug";; "Idea / Pomysł") l="$l,enhancement";;
+          esac
+          l=${l#,}
+          [ -n "$l" ] && gh issue edit "$NUMBER" -R "$REPO" --add-label "$l"

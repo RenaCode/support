@@ -1,6 +1,5 @@
-name: Bug / Błąd
-description: Something does not work as expected. / Coś nie działa tak, jak powinno.
-labels: [bug]
+name: Report / Zgłoszenie
+description: A bug or an idea, in one form. / Błąd albo pomysł, w jednym formularzu.
 body:
   - type: markdown
     attributes:
@@ -21,6 +20,22 @@ body:
         - Other / Inna
     validations:
       required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Bug or idea? / Błąd czy pomysł?
+      options:
+        - Bug / Błąd
+        - Idea / Pomysł
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe it / Opisz
+      description: "What happened, or what you would like. / Co się stało albo czego potrzebujesz."
+    validations:
+      required: true
   - type: input
     id: version
     attributes:
@@ -32,23 +47,8 @@ body:
       label: Device and system / Urządzenie i system
       placeholder: "iPhone 16 Pro, iOS 27.2"
   - type: textarea
-    id: what
-    attributes:
-      label: What happened? / Co się stało?
-    validations:
-      required: true
-  - type: textarea
-    id: steps
-    attributes:
-      label: Steps to reproduce / Jak to powtórzyć
-      placeholder: "1. …\n2. …"
-  - type: textarea
-    id: expected
-    attributes:
-      label: What did you expect? / Czego się spodziewałeś?
-  - type: textarea
     id: log
     attributes:
       label: Diagnostic log (optional) / Log diagnostyczny (opcjonalnie)
-      description: "Paste the log the app copied for you. / Wklej log skopiowany przez aplikację."
+      description: "For a bug: paste the log the app copied for you. / Przy błędzie: wklej log skopiowany przez aplikację."
       render: text
