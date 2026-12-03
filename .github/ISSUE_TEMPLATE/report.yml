@@ -1,9 +1,13 @@
-name: Report / Zgłoszenie
-description: A bug or an idea, in one form. / Błąd albo pomysł, w jednym formularzu.
+name: Public report / Publiczne zgłoszenie
+description: A bug or an idea that anyone can see. / Błąd albo pomysł widoczny dla wszystkich.
 body:
   - type: markdown
     attributes:
-      value: "Reports are public: no personal data, please. / Zgłoszenia są publiczne: bez danych osobowych."
+      value: |
+        **This report is public.** For anything private (account, purchases, your device, logs), e-mail **contact@renacode.com** or use *Report a bug* in the app.
+        **To zgłoszenie jest publiczne.** W sprawach prywatnych (konto, zakupy, Twoje urządzenie, logi) napisz na **contact@renacode.com** albo użyj *Zgłoś błąd* w aplikacji.
+
+        No personal data: names, addresses, phone numbers, plates, serial numbers, passwords, locations. / Bez danych osobowych: imion, adresów, telefonów, numerów rejestracyjnych i seryjnych, haseł, lokalizacji.
   - type: dropdown
     id: app
     attributes:
@@ -33,22 +37,23 @@ body:
     id: description
     attributes:
       label: Describe it / Opisz
-      description: "What happened, or what you would like. / Co się stało albo czego potrzebujesz."
+      description: "Bug: what you did, what happened, what you expected. Idea: what you need and why. / Błąd: co zrobiłeś, co się stało, czego oczekiwałeś. Pomysł: czego potrzebujesz i po co."
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: App version / Wersja aplikacji
-      placeholder: "0.1.2"
+      placeholder: "1.2.0"
   - type: input
     id: device
     attributes:
       label: Device and system / Urządzenie i system
-      placeholder: "iPhone 16 Pro, iOS 27.2"
-  - type: textarea
-    id: log
+      placeholder: "iPhone 16, iOS 27.2"
+  - type: checkboxes
+    id: public
     attributes:
-      label: Diagnostic log (optional) / Log diagnostyczny (opcjonalnie)
-      description: "For a bug: paste the log the app copied for you. / Przy błędzie: wklej log skopiowany przez aplikację."
-      render: text
+      label: Public / Publiczne
+      options:
+        - label: "I understand this report is public and contains no personal data. / Rozumiem, że zgłoszenie jest publiczne i nie zawiera danych osobowych."
+          required: true
