@@ -24,6 +24,13 @@ If we need one, we will ask you to send it by e-mail.
 
 The apps' source code is not public. This repository holds only reports.
 
+## What is in this repository
+
+- One public report form (`.github/ISSUE_TEMPLATE/report.yml`, English and Polish): choose the app and whether it is
+  a bug or an idea. Blank issues are disabled; the template chooser also links to the e-mail address above.
+- A workflow (`.github/workflows/label-app.yml`) that labels each report with the app and with `bug` or `enhancement`
+  from the form.
+
 ---
 
 # Wsparcie RenaCode (PL)
@@ -49,3 +56,7 @@ telefonów, numerów rejestracyjnych, numerów seryjnych, haseł ani lokalizacji
 logów. Jeśli będziemy go potrzebować, poprosimy o przesłanie mailem.
 
 Kod aplikacji nie jest publiczny. To repozytorium zawiera tylko zgłoszenia.
+
+Co jest w repozytorium: jeden publiczny formularz zgłoszenia (`.github/ISSUE_TEMPLATE/report.yml`, po angielsku i po
+polsku), w którym wybierasz aplikację oraz czy to błąd, czy pomysł (puste zgłoszenia są wyłączone), oraz workflow
+(`.github/workflows/label-app.yml`), który nadaje zgłoszeniu etykiety aplikacji i `bug` albo `enhancement`.
