@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: E-mail support / Wsparcie mailem (private / prywatnie)
+    url: mailto:contact@renacode.com
+    about: "Account, purchases, your device, logs. Use Report a bug in the app. / Konto, zakupy, Twoje urządzenie, logi. Użyj Zgłoś błąd w aplikacji."
