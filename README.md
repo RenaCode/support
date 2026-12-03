@@ -1,7 +1,7 @@
 # RenaCode support
 
-Help for RenaCode apps: Twinlumo, Hejo, SimpleRacer, Słodka Kraina, SimpleColor, Flawguard,
-TitheKit and CloudMachine.
+Help for RenaCode apps: Twinlumo, Hejo, SimpleRacer, Słodka Kraina, SimpleColor, Flawguard and
+TitheKit.
 
 ## Contact us by e-mail (main channel)
 
