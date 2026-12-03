@@ -19,7 +19,7 @@ jobs:
           case "$app" in
             Twinlumo) l=twinlumo;; Hejo) l=hejo;; SimpleRacer) l=simpleracer;;
             "Słodka Kraina") l=slodka-kraina;; SimpleColor) l=simplecolor;;
-            Flawguard) l=flawguard;; TitheKit) l=tithekit;; CloudMachine) l=cloudmachine;;
+            Flawguard) l=flawguard;; TitheKit) l=tithekit;;
             *) l="";;
           esac
           kind=$(printf '%s\n' "$BODY" | awk '/^### Bug or idea\? \/ Błąd czy pomysł\?/{f=1;next} f&&NF{print;exit}')
